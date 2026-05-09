@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Build workflow docs
+    url: https://github.com/thisisnotalbert/daily-builder-sandbox
+    about: Use the repository README and templates for daily workflow guidance.
