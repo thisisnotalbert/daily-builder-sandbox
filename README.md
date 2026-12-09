@@ -21,3 +21,16 @@ make test
 - `make test`
 - `make check-reports`
 - `make scaffold-help`
+
+## Validate a chat report
+
+Before sending a short report, check its text without posting it:
+
+```bash
+python3 scripts/check_chat_report.py path/to/report.txt
+python3 -m unittest discover -s tests -p 'test_*.py'
+```
+
+The checker rejects empty reports and reports over five lines or 700 Unicode
+characters. Exit status is 0 for valid input, 1 for a validation failure, and 2
+for a file read error. It does not send messages or validate delivery.
