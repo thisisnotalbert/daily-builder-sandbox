@@ -28,6 +28,7 @@ Before sending a short report, check its text without posting it:
 
 ```bash
 python3 scripts/check_chat_report.py path/to/report.txt
+printf "Status update" | python3 scripts/check_chat_report.py -
 python3 -m unittest discover -s tests -p 'test_*.py'
 ```
 

@@ -18,10 +18,11 @@ def validate(text: str, max_lines: int = 5, max_chars: int = 700) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('file', type=Path)
+    parser.add_argument('file', help='UTF-8 report file, or - to read stdin')
     args = parser.parse_args()
     try:
-        errors = validate(args.file.read_text(encoding='utf-8'))
+        text = sys.stdin.read() if args.file == '-' else Path(args.file).read_text(encoding='utf-8')
+        errors = validate(text)
     except (OSError, UnicodeError) as exc:
         print(f'Cannot read report: {exc}', file=sys.stderr)
         return 2
